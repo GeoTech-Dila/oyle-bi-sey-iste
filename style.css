@@ -126,6 +126,41 @@ button {
 button:hover:not(:disabled) { background: #78435b; }
 button:disabled { opacity: .4; cursor: default; }
 button:focus-visible { outline: 2px solid #fff4ef; outline-offset: 3px; }
+.comic-button {
+  display: inline-block;
+  padding: .7rem 1.1rem;
+  border: 2px solid #242237;
+  border-radius: .35rem;
+  background: #ffdb59;
+  box-shadow: 3px 3px 0 #242237;
+  color: #242237;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+.comic-button:hover { background: #ffe78f; }
+.comic-button:focus-visible, .return-link:focus-visible { outline: 3px solid #242237; outline-offset: 5px; }
+.purchase { margin: 1.35rem 0 .5rem; }
+.surprise { padding: clamp(2rem, 10vh, 7rem) .5rem 2rem; }
+.surprise-panel {
+  max-width: 55rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 5vw, 4rem);
+  border: 3px solid #242237;
+  background: #fff4d8;
+  box-shadow: 8px 8px 0 #242237;
+}
+.surprise-panel h1 { font: 900 clamp(2rem, 6vw, 4.25rem)/1.08 system-ui, sans-serif; }
+.surprise-panel details { margin-top: 1.6rem; }
+.surprise-panel summary { list-style: none; }
+.surprise-panel summary::-webkit-details-marker { display: none; }
+.surprise-panel p {
+  max-width: 30em;
+  margin: 1.4rem auto 0;
+  font-size: clamp(1.15rem, 3vw, 1.75rem);
+  font-weight: 750;
+}
+.return-link { display: inline-block; margin-top: 1.6rem; color: inherit; font-weight: 700; }
 @media (max-width: 600px) {
   .book.closed:not(.turning) .right img { background: #fff5e8; }
 }
