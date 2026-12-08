@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffd667">
+  <title>öyle bi şey işte ..</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="pages.js" defer></script>
+  <script src="reader.js" defer></script>
+</head>
+<body>
+  <div class="comic-pattern" aria-hidden="true">
+    <span class="burst"></span><span class="bubble"></span>
+    <span class="bolt"></span><span class="star"></span>
+    <span class="bubble"></span><span class="star"></span>
+  </div>
+  <main>
+    <h1>öyle bi şey işte ..</h1>
+    <p id="instructions">Dergiyi açmak ve sayfaları çevirmek için dış kenardan tutup sürükle.</p>
+    <section aria-label="Çizgi roman" aria-describedby="instructions">
+      <div class="book closed" id="book">
+        <div class="sheet left" id="left"><img alt="" draggable="false" hidden></div>
+        <div class="sheet right" id="right"><img alt="Kapak" src="pages/cover.jpg" draggable="false"></div>
+        <div id="leaf" aria-hidden="true" hidden>
+          <div class="face front"><img alt="" draggable="false"></div>
+          <div class="face back"><img alt="" draggable="false"></div>
+        </div>
+      </div>
+      <nav aria-label="Sayfa gezinme">
+        <button id="previous" type="button" aria-label="Önceki sayfalar" disabled>←</button>
+        <span id="counter" aria-live="polite">Kapak</span>
+        <button id="next" type="button" aria-label="Sonraki sayfalar">→</button>
+      </nav>
+      <div id="music" hidden>
+        <audio id="soundtrack" aria-label="Çizgi roman müziği" controls preload="metadata"></audio>
+        <small>Müzik: <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100475">Feelin Good · Kevin MacLeod</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

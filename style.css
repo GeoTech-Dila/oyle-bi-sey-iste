@@ -1,0 +1,131 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  overflow-x: clip;
+  background:
+    radial-gradient(circle, #20223924 1px, transparent 1.6px) 0 0 / 8px 8px,
+    linear-gradient(145deg, #65d9dd 0%, #a7e8e3 28%, #ffe18b 52%, #ffc4ad 76%, #ed94b8 100%);
+  color: #242237;
+  font-family: system-ui, sans-serif;
+}
+main {
+  position: relative;
+  width: min(100% - 1rem, 85rem);
+  margin-inline: auto;
+  padding: .8rem 0 1rem;
+  text-align: center;
+}
+h1 { font: 400 clamp(1.5rem, 4vw, 2.4rem)/1.1 Georgia, serif; margin: 0; }
+#instructions { font-size: .875rem; color: #39334a; margin: .45rem 0 .85rem; }
+
+.comic-pattern { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.comic-pattern span { position: absolute; display: block; opacity: .4; }
+.burst {
+  top: 8%; left: 3%; width: 9rem; height: 8rem; background: #f56881;
+  clip-path: polygon(49% 0, 58% 26%, 83% 7%, 78% 35%, 100% 38%, 82% 54%, 98% 79%, 72% 75%, 67% 100%, 49% 82%, 25% 99%, 24% 76%, 0 72%, 17% 52%, 0 32%, 29% 34%, 22% 7%, 43% 26%);
+}
+.bubble {
+  top: 14%; right: 5%; width: 4.5rem; height: 2.8rem;
+  border: 3px solid #2d3155; border-radius: 48%; background: #fff2bc;
+  transform: rotate(14deg);
+}
+.bubble::after {
+  content: ""; position: absolute; bottom: -.48rem; left: 24%;
+  width: .7rem; height: .7rem; background: inherit;
+  border-right: 3px solid #2d3155; border-bottom: 3px solid #2d3155;
+  transform: skew(-14deg) rotate(32deg);
+}
+.bolt {
+  right: 5%; bottom: 15%; width: 5rem; height: 7rem; background: #2797be;
+  clip-path: polygon(52% 0, 100% 0, 64% 42%, 94% 42%, 15% 100%, 36% 57%, 0 57%);
+}
+.star {
+  left: 8%; bottom: 19%; width: 4rem; height: 4rem; background: #ec597a;
+  clip-path: polygon(50% 0, 62% 34%, 98% 37%, 70% 59%, 79% 96%, 50% 76%, 21% 96%, 30% 59%, 2% 37%, 38% 34%);
+}
+.bubble:nth-child(5) { inset: auto auto 7% 16%; transform: rotate(-18deg) scale(.7); }
+.star:nth-child(6) { inset: 6% 17% auto auto; transform: rotate(22deg) scale(.5); background: #247fae; }
+
+.book {
+  position: relative;
+  width: min(100%, 132svh);
+  aspect-ratio: 1.7;
+  margin-inline: auto;
+  perspective: 1600px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.book.closed { transform: translateX(-25%); }
+.book.closed:not(.turning) .left { visibility: hidden; }
+.sheet, #leaf {
+  position: absolute;
+  inset-block: 0;
+  width: 50%;
+}
+.sheet { background: #fff5e8; cursor: grab; }
+.sheet.left {
+  left: 0;
+  border-radius: .35rem 0 0 .35rem;
+  box-shadow: -2px 3px 0 #b79e87, -5px 6px 0 #765745, 0 12px 30px #11091088;
+}
+.sheet.right {
+  right: 0;
+  border-radius: 0 .35rem .35rem 0;
+  box-shadow: 2px 3px 0 #b79e87, 5px 6px 0 #765745, 0 12px 30px #11091088;
+}
+.book.dragging, .book.dragging .sheet { cursor: grabbing; }
+.sheet img, .face img, .face {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.sheet img, .face img { object-fit: contain; }
+.sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.left::after { background: linear-gradient(to left, #2e1f283f, transparent 8%); }
+.right::after { background: linear-gradient(to right, #2e1f284d, transparent 8%); }
+#leaf {
+  left: 0;
+  transform-origin: right center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  z-index: 2;
+}
+#leaf.forward { left: 50%; transform-origin: left center; }
+.face {
+  position: absolute;
+  inset: 0;
+  background: #fff5e8;
+  backface-visibility: hidden;
+  box-shadow: 0 4px 14px #23101955;
+}
+.back { transform: rotateY(180deg); }
+nav { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1rem; }
+#counter { min-width: 9ch; font-variant-numeric: tabular-nums; }
+#soundtrack { display: block; width: min(100%, 20rem); margin: .75rem auto 0; }
+#music small { display: block; margin-top: .35rem; }
+#music a { color: inherit; }
+button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid #ad798d;
+  border-radius: 50%;
+  background: #5a3043;
+  color: inherit;
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #78435b; }
+button:disabled { opacity: .4; cursor: default; }
+button:focus-visible { outline: 2px solid #fff4ef; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .book.closed:not(.turning) .right img { background: #fff5e8; }
+}
